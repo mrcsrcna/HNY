@@ -73,6 +73,19 @@ button:active {
   transform: scale(0.98);
 }
 
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+button:disabled:hover {
+  background: none;
+}
+
+button:disabled:active {
+  transform: none;
+}
+
 button:focus-visible,
 .env:focus-visible {
   outline: 2px solid #b08d57;

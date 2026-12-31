@@ -7,6 +7,7 @@ var $ = function (i) {
 var still = matchMedia("(prefers-reduced-motion:reduce)").matches;
 
 function show(i) {
+  if (i !== "watch" && !moved) return;
   cur = i;
   document.querySelectorAll(".s").forEach(function (s) {
     s.classList.toggle("on", s.id === i);
@@ -36,6 +37,7 @@ function tick() {
     $("wt").textContent = "Happy New Year, Bebu";
     $("ws").textContent = "2027 is here";
     $("go").textContent = "open your letter";
+    $("go").disabled = false;
     if (cur === "watch")
       setTimeout(function () {
         if (cur === "watch") show("envelope");
@@ -63,6 +65,7 @@ document.querySelectorAll(".paper p").forEach(function (p) {
 });
 
 $("go").onclick = function () {
+  if (!moved) return;
   show("envelope");
 };
 
